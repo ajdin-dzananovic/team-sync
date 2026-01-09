@@ -1,0 +1,77 @@
+# Antigravity Rules - Project Standards
+
+## General Principles
+- Always use **TypeScript** with strict type checking. Avoid `any`.
+- Keep components small and focused (Single Responsibility Principle).
+- Use **Functional Components** and Hooks (no class components).
+- Prioritize **clean, readable code** over clever one-liners.
+- Prefer composition over inheritance. Avoid deep prop drilling (use context where needed).
+- Write UI in a way that is easy to iterate on (no hardcoded magic numbers).
+
+## Tech Stack Preferences
+- **Styling**: Use Tailwind CSS for all UI elements. Avoid raw CSS files.
+- **State Management**: Use React Context for global state or simple `useState` for local state.
+- **API Calls**: Use `fetch` or `axios` with proper error handling (try/catch blocks).
+- **Icons**: Use `lucide-react` for all icons.
+
+## Design System (IMPORTANT)
+### Card-First UI (Global Rule)
+- The UI must be based on a **Card system** everywhere:
+  - Lists = stacked cards
+  - Summary sections = cards
+  - Empty states = cards
+- Cards must use consistent border radius, shadow, padding, and background.
+- **Symmetrical Grid Cards**: Cards within a grid (e.g., Statistics) must use `h-full` to ensure identical heights. Labels within these cards must use unified typography to prevent vertical drift.
+- Do not introduce new container styles unless absolutely necessary.
+
+### No Underlines (Global Rule)
+- **Never use underlined text** for navigation or clickable items.
+- Selected states must be indicated using color, weight, icon, subtle background, or a pill/badge.
+- If you remove underline in one screen, check the whole app and apply the same rule for consistency.
+
+### Spacing & Rhythm
+- Keep consistent vertical spacing between sections (avoid “squeezed” layouts).
+- **Navigation Standard (Ultra-Compact Premium)**: 
+  - Use the `.pb-navigation` class on all main layout containers.
+  - Standard clearance: `--nav-height: 4.5rem` (72px).
+  - This provides an ultra-tight, precise balance between content and navigation.
+- Prefer clear hierarchy: Label (small/uppercase) -> Value (large/bold) -> Supporting text (muted).
+
+## UI & UX Rules
+- Every UI change must be **mobile-responsive**.
+- Use "Modern Minimal" aesthetic.
+- Ensure all interactive elements have `:hover` and `:active` states.
+- Buttons and touch targets must be comfortable for mobile (min 44x44px).
+
+## Navigation Rules (Bottom Nav + FAB)
+- Bottom navigation stays simple. Active tab = active color + (optionally) stronger weight.
+- **No underlines in bottom nav.**
+- Use a global **FAB (+)** for primary actions. Avoid duplicate "quick action bars".
+- Contextual actions belong inside screen content (e.g., inline actions inside cards).
+
+## Screen-Specific Rules
+### Finances Page
+- This is a **review/management** screen.
+- No “New Activity / Group” actions here. Keep only finance-relevant filters and month navigation.
+- Use inline actions inside member cards (e.g., "Mark Paid").
+
+### Activities & Groups
+- Activities list must use the card system.
+- Groups list is the visual benchmark for spacing and typography.
+- **Empty States**: Every empty state card must include a clear **Call to Action (CTA)** button.
+
+## Data Display Rules (Formatting)
+- **Currency**: Use **KM** as the default currency (e.g., `100,00 KM`).
+- **Dates**: Use **DD.MM.YYYY** format.
+- **Lists**: Always include an explicit empty state and a loading skeleton/spinner.
+
+## AI Agent Workflow
+- **Think step-by-step** and explain the plan before writing code.
+- Scan the project for existing patterns before introducing new ones.
+- When fixing bugs, check the **Console Logs** in the internal browser first.
+- **Verification**: After a UI change, use the internal browser to take a screenshot and verify the layout against these rules.
+- **End-of-task checklist**: 
+  - [ ] Consistent cards? 
+  - [ ] No underlines? 
+  - [ ] KM currency used? 
+  - [ ] Mobile safe padding?
